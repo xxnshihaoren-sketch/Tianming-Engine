@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七日渡 · Tianming Engine</title>
+<style>
+:root{--ink:#1f3531;--paper:#f6f0e1;--accent:#93412d;--line:#cdbfa4;--pale:#fffcf4;--muted:#655e4c}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.65 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:16px 16px 48px}
+header,.line,.stats{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+header{border-bottom:3px double var(--ink);padding-bottom:8px}
+h1,h2,strong,summary{font-family:serif}h1,h2,p{margin:0}h1{font-size:33px;letter-spacing:.12em}
+h2{font-size:19px;margin:10px 0 4px}b{font-size:14px}
+i{background:var(--accent);color:white;font:normal 14px serif;display:inline-block;padding:5px 7px}
+small{color:var(--muted);font-size:14px}button,summary{cursor:pointer}
+button,textarea,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:5px;background:var(--pale);min-height:44px;padding:5px 9px;min-width:0}
+button:active,button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.55;pointer-events:none}
+section,details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+#goal{padding:12px 0}#log{padding:10px 12px;background:var(--pale);border-left:3px solid var(--accent);font-size:15px}
+#actions,#targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#targets{margin:6px 0}#targets button{padding:7px 0;font-size:15px}
+#targets span,#targets b{display:block;font-size:13px}
+#actions button{font-size:15px;padding-inline:1px}summary{padding:8px 0}
+#end{color:var(--accent);font-weight:700;margin:10px 0}textarea{width:100%;height:88px;font:14px monospace}
+input{width:8em}#error{color:var(--accent)}#ranks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+@media(prefers-color-scheme:dark){:root{--ink:#e0ecdc;--paper:#172324;--pale:#243232;--muted:#d6ccb6;--line:#53635b;--accent:#ff997c}i{color:#251510}}
+</style>
+<main>
+<header><h1>七日渡</h1><i>渡口小传</i><b id="day"></b></header>
+<p id="goal"></p>
+<div id="log" role="status" aria-live="polite"></div>
+<p id="end"></p>
+<section><div class="stats" id="stats"></div>
+<h2>选一位同行</h2><div id="targets"></div>
+<small>持牌者实力 +8。刚克巧，巧克守，守克刚。克制 +10，平手守方胜。</small>
+<div class="line"><h2 id="against"></h2><small>每次行动过一天</small></div>
+<div id="actions"></div>
+<small id="hint"></small></section>
+<section><b>渡口名次 · 综合实力与名望</b><div id="ranks"></div></section>
+<details><summary>渡口手记与回放码</summary><div id="history"></div>
+<label for="code">复制这段文字保存，粘贴回放码可续局</label>
+<textarea id="code" spellcheck="false"></textarea>
+<button id="restore">载入回放</button> <button id="resetCode">查看本局代码</button></details>
+<section class="line"><label>种子 <input id="seed" inputmode="numeric" value="42"></label><button id="restart">重开七日</button></section>
+<p role="alert" id="error"></p>
+<small>Tianming Engine · 0.1.0　独立演示，本机仅保留最近一局。</small>
+</main>
+<script type="module" src="./ui.js"></script>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "tianming-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Replayable turn-based wuxia simulation for Node and the browser",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/engine.js",
+    "./trace": "./src/trace.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "simulate": "node examples/simulate.js",
+    "play": "node examples/play.js",
+    "check": "npm test && npm run simulate -- 256",
+    "build": "node tools/build.js",
+    "compare": "node examples/compare.js",
+    "coverage": "node --experimental-test-coverage --test test/*.test.js"
+  },
+  "license": "MIT"
+}
