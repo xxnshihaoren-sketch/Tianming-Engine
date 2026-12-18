@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 · initial candidate
+## 0.1.0 · first release
 
 - Seeded daily world, one transferable token, duels, study, fatigue, trust and rankings.
 - Seven Days at the Ferry, playable via terminal and an offline browser build.

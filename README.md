@@ -1,5 +1,7 @@
 # Tianming Engine · 天命江湖
 
+[![Verify](https://github.com/xxnshihaoren-sketch/Tianming-Engine/actions/workflows/verify.yml/badge.svg)](https://github.com/xxnshihaoren-sketch/Tianming-Engine/actions/workflows/verify.yml) · [Download the offline demo](https://github.com/xxnshihaoren-sketch/Tianming-Engine/releases/latest) · [中文试玩说明](README.zh-CN.md)
+
 **Catch the first turn that broke a replay.** A dependency-free JavaScript simulator for turn-based narrative games. The same rules run in Node and a single offline HTML file. Ship a tiny bug report containing the initial seed and player actions, then compare two builds event by event.
 
 [中文说明](README.zh-CN.md) · [API and rules](docs/API.md) · [Experiments](docs/TESTING.md) · [Contributing](CONTRIBUTING.md)
